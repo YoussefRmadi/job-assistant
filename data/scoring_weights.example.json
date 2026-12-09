@@ -1,0 +1,18 @@
+{
+  "components": {
+    "title": 20,
+    "required_skills": 25,
+    "preferred_skills": 8,
+    "experience": 12,
+    "education": 5,
+    "location": 8,
+    "remote": 8,
+    "employment_type": 4,
+    "salary": 6,
+    "industry": 4
+  },
+  "unknown_component_score": 0.6,
+  "excluded_title_cap": 15,
+  "avoided_industry_cap": 25,
+  "experience_shortfall_floor": 0.2
+}

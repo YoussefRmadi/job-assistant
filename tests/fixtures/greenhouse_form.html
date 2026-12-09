@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Apply — Example Co (Greenhouse-like fixture)</title>
+<style>
+  .select__menu { border: 1px solid #ccc; }
+  .select__option { padding: 4px; cursor: pointer; }
+  .requiredInput { opacity: 0; width: 1px; height: 1px; position: absolute; }
+</style>
+</head>
+<body>
+<h1>Software Engineer</h1>
+<form id="application-form" onsubmit="window.__submitted = true; document.title = 'SUBMITTED'; return false;">
+  <div class="field"><label for="first_name">First Name *</label><input id="first_name" type="text" required></div>
+  <div class="field"><label for="last_name">Last Name *</label><input id="last_name" type="text" required></div>
+  <div class="field"><label for="email">Email *</label><input id="email" type="email" required></div>
+  <div class="field"><label for="phone">Phone</label><input id="phone" type="tel"></div>
+  <div class="field"><label for="resume">Resume/CV *</label><input id="resume" type="file" required></div>
+  <div class="field"><label for="question_101">LinkedIn Profile</label><input id="question_101" type="text"></div>
+
+  <div class="field select" data-options="Yes|No">
+    <label id="question_102-label" for="question_102">Will you now or in the future require visa sponsorship? *</label>
+    <div class="select__control"><div class="select__value"></div>
+      <input id="question_102" role="combobox" aria-labelledby="question_102-label" aria-required="true" autocomplete="off"></div>
+    <input class="requiredInput" tabindex="-1" aria-hidden="true" required value="">
+  </div>
+
+  <div class="field select" data-options="Yes|No">
+    <label id="question_103-label" for="question_103">Are you legally authorized to work in the United States? *</label>
+    <div class="select__control"><div class="select__value"></div>
+      <input id="question_103" role="combobox" aria-labelledby="question_103-label" aria-required="true" autocomplete="off"></div>
+    <input class="requiredInput" tabindex="-1" aria-hidden="true" required value="">
+  </div>
+
+  <div class="field"><label for="question_104">Why Example Co? *</label><textarea id="question_104" required></textarea></div>
+  <div class="field"><label for="question_105">What are your salary expectations? *</label><input id="question_105" type="text" required></div>
+  <div class="field"><label for="question_106">How did you hear about this job?</label><input id="question_106" type="text"></div>
+
+  <h2>Voluntary Self-Identification</h2>
+  <div class="field select" data-options="Male|Female|Decline To Self Identify">
+    <label id="gender-label" for="gender">Gender</label>
+    <div class="select__control"><div class="select__value"></div>
+      <input id="gender" role="combobox" aria-labelledby="gender-label" autocomplete="off"></div>
+  </div>
+  <div class="field"><label for="veteran_status">Veteran Status</label>
+    <select id="veteran_status"><option value="">Select...</option><option value="1">I am not a protected veteran</option><option value="2">I identify as a protected veteran</option></select></div>
+
+  <div class="field"><input id="privacy" type="checkbox" required><label for="privacy">I acknowledge the privacy policy *</label></div>
+
+  <button type="submit" id="submit_app">Submit Application</button>
+</form>
+
+<script>
+  // Minimal react-select-like widget: options only exist in the DOM while the menu is open.
+  document.querySelectorAll('.field.select').forEach(field => {
+    const input = field.querySelector('[role=combobox]');
+    const valueEl = field.querySelector('.select__value');
+    const hidden = field.querySelector('.requiredInput');
+    const options = field.dataset.options.split('|');
+    let menu = null;
+    const close = () => { if (menu) { menu.remove(); menu = null; } };
+    const open = () => {
+      close();
+      menu = document.createElement('div');
+      menu.className = 'select__menu';
+      menu.setAttribute('role', 'listbox');
+      const q = input.value.toLowerCase();
+      options.filter(o => o.toLowerCase().includes(q)).forEach(o => {
+        const opt = document.createElement('div');
+        opt.className = 'select__option';
+        opt.setAttribute('role', 'option');
+        opt.textContent = o;
+        opt.addEventListener('mousedown', e => {
+          e.preventDefault();
+          valueEl.className = 'select__single-value';
+          valueEl.textContent = o;
+          input.value = '';
+          if (hidden) hidden.value = o;
+          close();
+        });
+        menu.appendChild(opt);
+      });
+      field.appendChild(menu);
+    };
+    input.addEventListener('click', open);
+    input.addEventListener('input', open);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    input.addEventListener('blur', () => setTimeout(close, 100));
+  });
+</script>
+</body>
+</html>

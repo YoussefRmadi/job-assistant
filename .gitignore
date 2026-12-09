@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Personal data — never commit
+data/*
+!data/.gitkeep
+!data/profile.example.json
+!data/scoring_weights.example.json
+
+# Playwright persistent browser profile (cookies, sessions)
+browser_profile/
+*.har
+playwright-report/
+test-results/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

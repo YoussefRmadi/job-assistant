@@ -1,0 +1,64 @@
+{
+  "$comment": "Example profile. Copy to data/profile.json (job-assistant init does this) and replace EVERYTHING with your real information. Leave a field null / [] if unknown — the assistant will ask instead of guessing.",
+  "full_name": "Alex Example",
+  "preferred_first_name": null,
+  "email": "alex.example@example.com",
+  "phone": "+1 555 010 0000",
+  "location": {
+    "city": "Springfield",
+    "state": "IL",
+    "country": "United States"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/alex-example",
+    "github": "https://github.com/alex-example",
+    "portfolio": null,
+    "other": []
+  },
+  "headline": "Backend software engineer",
+  "summary": null,
+  "years_of_experience": 3,
+  "skills": ["Python", "SQL", "PostgreSQL", "Docker", "FastAPI", "Git", "Linux"],
+  "certifications": [],
+  "education": [
+    {
+      "institution": "Example State University",
+      "degree": "B.S. Computer Science",
+      "level": "bachelor",
+      "field_of_study": "Computer Science",
+      "start": "2018-09",
+      "end": "2022-05",
+      "gpa": null
+    }
+  ],
+  "work_history": [
+    {
+      "company": "Example Corp",
+      "title": "Software Engineer",
+      "location": "Springfield, IL",
+      "start": "2022-06",
+      "end": null,
+      "current": true,
+      "highlights": [],
+      "technologies": ["Python", "PostgreSQL", "Docker"]
+    }
+  ],
+  "work_authorization": {
+    "authorized_countries": ["United States"],
+    "requires_sponsorship": false,
+    "notes": null
+  },
+  "preferences": {
+    "desired_titles": ["Software Engineer", "Backend Engineer", "Python Developer"],
+    "excluded_titles": ["Manager", "Sales"],
+    "desired_locations": ["Chicago, IL", "Springfield, IL"],
+    "remote_preferences": ["remote", "hybrid"],
+    "minimum_salary": 90000,
+    "salary_currency": "USD",
+    "employment_types": ["full_time"],
+    "industries_of_interest": ["software", "fintech", "healthcare"],
+    "industries_to_avoid": ["gambling"],
+    "willing_to_relocate": null,
+    "earliest_start_date": null
+  }
+}
